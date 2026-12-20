@@ -50,7 +50,7 @@ Em vez de planilhas espalhadas, o sistema oferece uma **API REST estruturada** c
 
 ---
 
-## 🏗️ Arquitetura
+## 🏗 Arquitetura
 
 O projeto segue uma arquitetura desacoplada em camadas (**Monorepo simples** com `backend` e `frontend`), containerizada via Docker Compose:
 
@@ -174,7 +174,7 @@ login e listagem de ativos.
 
 ---
 
-## 🗺️ Roadmap
+## 🗺 Roadmap
 
 - [ ] Exportação de relatórios em CSV/PDF
 - [ ] Geração de QR Code por ativo para leitura rápida em campo
