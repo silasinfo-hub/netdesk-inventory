@@ -92,3 +92,96 @@ netdesk-inventory/
 ├── docker-compose.yml           # Orquestração API + Web + PostgreSQL
 └── README.md
 ```
+
+---
+## 🔌 Principais Endpoints da API
+
+Base local: `http://localhost:3333`
+
+| Método | Rota | Descrição |
+| :--- | :--- | :--- |
+| `GET` | `/health` | Healthcheck do serviço |
+| `POST` | `/api/v1/auth/login` | Autenticação com e-mail e senha, retorna JWT |
+| `GET` | `/api/v1/assets` | Lista ativos, com filtros opcionais `status` e `search` |
+| `POST` | `/api/v1/assets` | Cadastra um novo ativo |
+
+Exemplo de login:
+
+```bash
+curl -X POST http://localhost:3333/api/v1/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"admin@empresa.local","password":"sua-senha"}'
+```
+
+---
+
+## 🧰 Stack Tecnológica
+
+- **Frontend:** React 18, TypeScript e Vite
+- **Backend:** Node.js 20, Express, TypeScript, Zod, JWT e bcryptjs
+- **Banco de dados:** PostgreSQL 16 com Prisma ORM
+- **Infraestrutura:** Docker e Docker Compose
+
+---
+
+## 🚀 Setup Local
+
+Pré-requisitos: Docker e Docker Compose instalados.
+
+```bash
+git clone https://github.com/silasinfo-hub/netdesk-inventory.git
+cd netdesk-inventory
+cp .env.example .env
+docker compose up --build
+```
+
+Serviços locais:
+
+- Frontend: `http://localhost:5173`
+- API: `http://localhost:3333`
+- Healthcheck: `http://localhost:3333/health`
+- PostgreSQL: `localhost:5432`
+
+Na subida, o backend aplica as migrations do Prisma antes de iniciar a API.
+
+---
+
+## 🔐 Variáveis de Ambiente
+
+Copie `.env.example` para `.env` e ajuste os valores:
+
+| Variável | Descrição |
+| :--- | :--- |
+| `PORT` | Porta da API (padrão `3333`) |
+| `POSTGRES_USER` | Usuário do PostgreSQL |
+| `POSTGRES_PASSWORD` | Senha do PostgreSQL |
+| `POSTGRES_DB` | Nome do banco de dados |
+| `DATABASE_URL` | URL de conexão usada pelo Prisma |
+| `JWT_SECRET` | Chave de assinatura dos tokens JWT — troque em produção |
+| `JWT_EXPIRES_IN` | Tempo de expiração do token |
+| `VITE_API_URL` | URL base da API consumida pelo frontend |
+
+> Nunca versione o arquivo `.env` real. Ele já está listado no `.gitignore`.
+
+---
+
+## 🧪 Testes
+
+A estrutura prevê testes unitários e de integração do backend em
+`backend/tests/`. A cobertura automatizada ainda está em evolução; por
+enquanto, valide a subida local pelo endpoint `/health` e pelo fluxo de
+login e listagem de ativos.
+
+---
+
+## 🗺️ Roadmap
+
+- [ ] Exportação de relatórios em CSV/PDF
+- [ ] Geração de QR Code por ativo para leitura rápida em campo
+- [ ] Ampliar a cobertura de testes automatizados
+
+---
+
+## 📄 Licença
+
+Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE).
